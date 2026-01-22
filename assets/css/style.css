@@ -1,0 +1,21 @@
+#wrapper {
+  height: 100%;
+}
+
+#sidebar-wrapper {
+  width: 250px;
+  min-height: 100vh;
+  transition: margin 0.3s ease;
+}
+
+#wrapper.toggled #sidebar-wrapper {
+  margin-left: -250px;
+}
+
+
+#sidebarMenu a.active {
+  background-color: white !important;
+  color: black !important;
+  border-left: 4px solid #0d6efd; /* opsional: untuk indikasi aktif */
+}
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+    <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <title>Hierarki - Kelola Karyawan</title>
+</head>
+
+<body>
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark border-end text-white" id="sidebar-wrapper">
+            <div class="sidebar-heading p-2">Hierarki</div>
+            <div class="list-group list-group-flush" id="sidebarMenu">
+                <a href="./posisi.html" class="list-group-item list-group-item-action bg-dark text-white">Posisi</a>
+                <a href="./karyawan.html" class="list-group-item list-group-item-action bg-dark text-white">Karyawan</a>
+                <a href="./jabatan.html" class="list-group-item list-group-item-action bg-dark text-white">Jabatan</a>
+                <a href="#" class="active list-group-item list-group-item-action bg-dark text-white">Level Karir</a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white">Pengaturan</a>
+            </div>
+        </div>
+        <div id="index-content" class="container p-2">
+            <div class="container">
+                <button class="btn btn-primary" id="btn-tambah">Tambah</button>
+            </div>
+            <hr>
+            <div id="form-tambah" style="display: none;">
+                <h4>Tambah Level Karir</h4>
+                <div class="mb-3">
+                    <label for="input-nama" class="form-label">Nama Jabatan</label>
+                    <input type="text" class="form-control" id="input-nama" placeholder="Masukkan nama jabatan" />
+                </div>
+                <div class="mb-3">
+                    <label for="input-level" class="form-label">Level</label>
+                    <input type="text" class="form-control" id="input-level" placeholder="Masukkan level (angka)" />
+                </div>
+                <button class="btn btn-success" id="btn-simpan">Simpan</button>
+                <button class="btn btn-secondary" id="btn-batal">Batal</button>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Nama Jabatan</th>
+                        <th scope="col">Level</th>
+                        <th scope="col">Pengaturan</th>
+                    </tr>
+                </thead>
+                <tbody id="data-jabatan">
+                </tbody>
+            </table>
+            <tbody id="data-position">
+            </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="../assets/js/jquery.js"></script>
+    <script rel="" type="" src="../assets/js/bootstrap.js"></script>
+    <script src="../assets/js/renderer.js"></script>
+    <script src="../assets/js/level.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <!-- https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+    <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+    <link rel="stylesheet" href="../assets/css/bootstrap.css" />
+
+    <link rel="stylesheet" href="../assets/css/orgchart.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <title>Hierarki - Kelola Karyawan</title>
+</head>
+
+<body>
+    <div class="d-flex" id="wrapper">
+        <div class="bg-dark border-end text-white" id="sidebar-wrapper">
+            <div class="sidebar-heading p-2">Hierarki</div>
+            <div class="list-group list-group-flush" id="sidebarMenu">
+                <a href="./posisi.html"
+                    class="active list-group-item list-group-item-action bg-dark text-white">Posisi</a>
+                <a href="./karyawan.html" class="list-group-item list-group-item-action bg-dark text-white">Karyawan</a>
+                <a href="./jabatan.html" class="list-group-item list-group-item-action bg-dark text-white">Jabatan</a>
+                <a href="./level.html" class="list-group-item list-group-item-action bg-dark text-white">Level Karir</a>
+                <a href="#" class="list-group-item list-group-item-action bg-dark text-white">Pengaturan</a>
+            </div>
+        </div>
+        <div id="index-content" class="container p-2">
+            <div class="container">
+                <button class="btn btn-primary" id="btn-tambah">Tambah</button>
+            </div>
+            <hr>
+            <div id="form-tambah" style="display: none;">
+                <h5>Tambah Posisi Baru</h5>
+
+                <div class="mb-2">
+                    <label>Nama Jabatan</label>
+                    <input type="text" class="form-control" id="tambah-name" placeholder="Contoh: Supervisor Area A" />
+                </div>
+
+                <div class="mb-2">
+                    <label>Nama Level Posisi</label>
+                    <select class="form-control" id="tambah-nama-posisi"></select>
+                </div>
+
+                <div class="mb-2">
+                    <label>Nama Karyawan</label>
+                    <select class="form-control" id="tambah-karyawan"></select>
+                </div>
+
+                <div class="mb-2">
+                    <label>Jabatan Penanggung Jawab</label>
+                    <select class="form-control" id="tambah-parent-id"></select>
+                </div>
+
+                <button id="btn-save-tambah" class="btn btn-success">Simpan</button>
+                <button id="btn-batal" class="btn btn-secondary">Batal</button>
+            </div>
+
+
+
+
+            <div id="target-chart"></div>
+        </div>
+    </div>
+
+    <!-- Modal Edit Node -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Edit Posisi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="edit-id" />
+
+                    <div class="mb-2">
+                        <label>Nama Jabatan</label>
+                        <input type="text" class="form-control" id="edit-name" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Nama Level Posisi</label>
+                        <select class="form-control" id="edit-nama-posisi"></select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Nama Karyawan</label>
+                        <select class="form-control" id="edit-karyawan"></select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label>Jabatan Penanggung Jawab</label>
+                        <select class="form-control" id="edit-parent-id"></select>
+                    </div>
+                </div>
+
+
+                <div class="modal-footer">
+                    <button id="btn-delete" class="btn btn-danger">Hapus</button>
+                    <button id="btn-save-edit" class="btn btn-success">Simpan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="../assets/js/jquery.js"></script>
+    <script rel="" type="" src="../assets/js/bootstrap.js"></script>
+
+    <script src="../assets/js/orgchart.js"></script>
+    <script src="../assets/js/renderer.js"></script>
+    <script src="../assets/js/posisi.js"></script>
+
+</body>
+
+</html>
